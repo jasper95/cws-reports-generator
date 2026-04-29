@@ -1,4 +1,4 @@
-import { Config, Result, Unicorn } from "@/lib/types";
+import { Config, Result } from "@/lib/types";
 import { DynamicChart } from "./dynamic-chart";
 import { SkeletonCard } from "./skeleton-card";
 import {
@@ -24,32 +24,37 @@ export const Results = ({
     return title
       .split("_")
       .map((word, index) =>
-        index === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word,
+        index === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word
       )
       .join(" ");
   };
 
   const formatCellValue = (column: string, value: any) => {
-    if (column.toLowerCase().includes("valuation")) {
-      const parsedValue = parseFloat(value);
-      if (isNaN(parsedValue)) {
-        return "";
-      }
-      const formattedValue = parsedValue.toFixed(2);
-      const trimmedValue = formattedValue.replace(/\.?0+$/, "");
-      return `$${trimmedValue}B`;
+    // Handle null/undefined values
+    if (value === null || value === undefined) {
+      return "";
     }
-    if (column.toLowerCase().includes("rate")) {
-      const parsedValue = parseFloat(value);
-      if (isNaN(parsedValue)) {
-        return "";
-      }
-      const percentage = (parsedValue * 100).toFixed(2);
-      return `${percentage}%`;
-    }
+
+    // Handle date values
     if (value instanceof Date) {
       return value.toLocaleDateString();
     }
+
+    // Handle numeric values with appropriate formatting
+    if (typeof value === "number") {
+      // For decimal values, show up to 2 decimal places
+      if (value % 1 !== 0) {
+        return value.toFixed(2);
+      }
+      return value.toString();
+    }
+
+    // Handle boolean values
+    if (typeof value === "boolean") {
+      return value ? "Yes" : "No";
+    }
+
+    // Convert everything else to string
     return String(value);
   };
 
@@ -83,17 +88,14 @@ export const Results = ({
                 </TableRow>
               </TableHeader>
               <TableBody className="bg-card divide-y divide-border">
-                {results.map((company, index) => (
+                {results.map((row, index) => (
                   <TableRow key={index} className="hover:bg-muted">
                     {columns.map((column, cellIndex) => (
                       <TableCell
                         key={cellIndex}
                         className="px-6 py-4 whitespace-nowrap text-sm text-foreground"
                       >
-                        {formatCellValue(
-                          column,
-                          company[column as keyof Unicorn],
-                        )}
+                        {formatCellValue(column, row[column])}
                       </TableCell>
                     ))}
                   </TableRow>

@@ -8,52 +8,52 @@ export const SuggestedQueries = ({
 }) => {
   const suggestionQueries = [
     {
-      desktop: "Compare count of unicorns in SF and NY over time",
-      mobile: "SF vs NY",
-    },
-    {
-      desktop: "Compare unicorn valuations in the US vs China over time",
-      mobile: "US vs China",
-    },
-    {
-      desktop: "Countries with highest unicorn density",
-      mobile: "Top countries",
+      desktop:
+        "Show total collection from payments per barangay monthly and annual",
+      mobile: "Collections per barangay monthly",
     },
     {
       desktop:
-        "Show the number of unicorns founded each year over the past two decades",
-      mobile: "Yearly count",
+        "Show total collectibles billed from invoices per barangay monthly",
+      mobile: "Collectibles per barangay",
     },
     {
-      desktop: "Display the cumulative total valuation of unicorns over time",
-      mobile: "Total value",
-    },
-    {
-      desktop:
-        "Compare the yearly funding amounts for fintech vs healthtech unicorns",
-      mobile: "Fintech vs health",
-    },
-    {
-      desktop: "Which cities have with most SaaS unicorns",
-      mobile: "SaaS cities",
-    },
-    {
-      desktop: "Show the countries with highest unicorn density",
-      mobile: "Dense nations",
+      desktop: "Show total expenses for the system monthly and annual",
+      mobile: "Total expenses",
     },
     {
       desktop:
-        "Show the number of unicorns (grouped by year) over the past decade",
-      mobile: "Decade trend",
+        "Show total consumption from meter readings per barangay monthly and annual",
+      mobile: "Consumption per barangay",
+    },
+    {
+      desktop: "Show total number of active consumers per barangay",
+      mobile: "Active consumers",
+    },
+    {
+      desktop: "Show total number of inactive consumers per barangay",
+      mobile: "Inactive consumers",
     },
     {
       desktop:
-        "Compare the average valuation of AI companies vs. biotech companies",
-      mobile: "AI vs biotech",
+        "Show total number of consumers (active and inactive) per barangay",
+      mobile: "All consumers",
     },
     {
-      desktop: "Investors with the most unicorns",
-      mobile: "Top investors",
+      desktop: "Compare collection vs collectibles per barangay",
+      mobile: "Collection vs bills",
+    },
+    {
+      desktop: "Which barangays have the highest collection rates",
+      mobile: "Top collections",
+    },
+    {
+      desktop: "Show consumption trends per barangay over time",
+      mobile: "Consumption trends",
+    },
+    {
+      desktop: "Compare active vs inactive consumers per barangay",
+      mobile: "Active vs inactive",
     },
   ];
 
